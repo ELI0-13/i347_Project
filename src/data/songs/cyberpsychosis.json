@@ -1,0 +1,9 @@
+{
+  "id": "cyberpsychosis",
+  "name": "Cyberpsychosis",
+  "bpm": 100,
+  "audioFile": "assets/audio/Cyberpsychosis - TBO.mp3",
+  "beatWindowMs": 100,
+  "offsetMs": 0,
+  "subdivisions": 1
+}

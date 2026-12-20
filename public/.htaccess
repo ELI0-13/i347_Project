@@ -1,0 +1,7 @@
+# Serve real files when they exist — avoids SPA-style rewrites returning index.html for /assets/*.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+</IfModule>

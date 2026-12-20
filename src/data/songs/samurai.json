@@ -1,0 +1,14 @@
+{
+  "id": "samurai",
+  "name": "Samurai",
+  "bpm": 90,
+  "audioFile": "assets/audio/Samurai - TBO.wav",
+  "beatWindowMs": 105,
+  "offsetMs": 0,
+  "subdivisions": 1,
+  "sections": [
+    { "startMs": 0, "bpm": 90, "beatWindowMs": 105, "label": "INTRO" },
+    { "startMs": 42666, "bpm": 112, "beatWindowMs": 95, "label": "RISE" },
+    { "startMs": 85333, "bpm": 90, "beatWindowMs": 105, "label": "RESOLVE" }
+  ]
+}

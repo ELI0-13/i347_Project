@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flatlined</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="./favicon.png" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        background: #0a0a0f;
+        overflow: hidden;
+        font-family: 'Courier New', monospace;
+      }
+      #game-container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+      #loading-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0a0a0f;
+        transition: opacity 0.4s ease;
+      }
+      #loading-overlay.loading-overlay--hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .loading-panel {
+        width: min(440px, 88vw);
+        text-align: center;
+        color: #888899;
+      }
+      .loading-whats-new {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        margin-bottom: 1.15rem;
+        padding: 0.6rem 0.75rem;
+        border: 1px solid #2a2a3e;
+        background: #101018;
+        border-radius: 2px;
+        max-height: 30vh;
+        overflow: hidden;
+      }
+      .loading-whats-new[hidden] {
+        display: none !important;
+      }
+      .loading-whats-new-heading {
+        flex: 0 0 auto;
+        font-size: 0.65rem;
+        color: #00f5d4;
+        letter-spacing: 0.14em;
+        margin-bottom: 0.4rem;
+      }
+      .loading-whats-new-body-wrap {
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+      .loading-whats-new-body {
+        font-size: 0.72rem;
+        color: #aaaabb;
+        line-height: 1.5;
+        white-space: pre-wrap;
+      }
+      .loading-panel h1 {
+        font-size: clamp(2rem, 6vw, 3rem);
+        color: #ff006e;
+        letter-spacing: 0.12em;
+        margin-bottom: 0.35rem;
+      }
+      .loading-panel .tagline {
+        font-size: 0.85rem;
+        color: #00f5d4;
+        margin-bottom: 1.75rem;
+      }
+      #loading-status {
+        font-size: 0.75rem;
+        margin-bottom: 0.65rem;
+        min-height: 1.1em;
+      }
+      .loading-bar-track {
+        height: 10px;
+        border: 1px solid #2a2a3e;
+        background: #14141f;
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      #loading-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #00f5d4, #ff006e);
+        transition: width 0.15s ease-out;
+      }
+      #loading-percent {
+        margin-top: 0.5rem;
+        font-size: 0.7rem;
+        color: #555566;
+      }
+      #loading-boot-options[hidden],
+      #loading-progress[hidden],
+      #loading-prompt[hidden],
+      #loading-epilepsy-warning[hidden] {
+        display: none !important;
+      }
+      #loading-epilepsy-warning {
+        text-align: left;
+        margin-bottom: 1.25rem;
+        padding: 0.85rem 0.9rem;
+        border: 2px solid #ffea00;
+        background: #1a1408;
+        border-radius: 2px;
+      }
+      .epilepsy-warning-heading {
+        font-size: 0.78rem;
+        color: #ffea00;
+        letter-spacing: 0.12em;
+        font-weight: bold;
+        margin-bottom: 0.65rem;
+        text-align: center;
+      }
+      .epilepsy-warning-body {
+        font-size: 0.72rem;
+        color: #ddddee;
+        line-height: 1.55;
+        margin-bottom: 0.55rem;
+      }
+      .epilepsy-warning-body strong {
+        color: #ffea00;
+        font-weight: bold;
+      }
+      .epilepsy-warning-note {
+        font-size: 0.68rem;
+        color: #aaaabb;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+      }
+      .epilepsy-warning-continue {
+        text-align: center;
+        margin-top: 0.15rem;
+      }
+      .epilepsy-warning-dismiss {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        margin: 0.75rem 0 1rem;
+        font-size: 0.68rem;
+        color: #aaaabb;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+        user-select: none;
+      }
+      .epilepsy-warning-dismiss input {
+        width: 14px;
+        height: 14px;
+        accent-color: #ffea00;
+        cursor: pointer;
+      }
+      .boot-options-lead {
+        font-size: 0.72rem;
+        color: #888899;
+        letter-spacing: 0.1em;
+        margin-bottom: 0.85rem;
+      }
+      .boot-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        margin: 0 auto 0.45rem;
+        padding: 0.55rem 0.75rem;
+        border: 1px solid #2a2a3e;
+        border-radius: 2px;
+        background: #14141f;
+        color: #cccccc;
+        font-family: inherit;
+        font-size: 0.72rem;
+        cursor: pointer;
+        letter-spacing: 0.06em;
+      }
+      .boot-toggle:hover:not(:disabled) {
+        border-color: #00f5d4;
+        color: #00f5d4;
+      }
+      .boot-toggle.boot-toggle--on {
+        border-color: #ff006e;
+      }
+      .boot-toggle.boot-toggle--on .boot-toggle-state {
+        color: #00f5d4;
+      }
+      .boot-toggle.boot-toggle--focus {
+        outline: 1px solid #00f5d4;
+        outline-offset: 2px;
+      }
+      .boot-toggle.boot-toggle--disabled,
+      .boot-toggle:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .boot-toggle-state {
+        color: #666677;
+        font-weight: bold;
+      }
+      .boot-toggle-hint {
+        font-size: 0.65rem;
+        color: #555566;
+        line-height: 1.45;
+        margin-bottom: 0.85rem;
+        text-align: left;
+      }
+      .boot-start {
+        margin-top: 0.25rem;
+      }
+      .loading-enter {
+        font-size: clamp(1rem, 3.5vw, 1.35rem);
+        color: #ffea00;
+        font-weight: bold;
+        letter-spacing: 0.14em;
+        animation: loading-pulse 1.4s ease-in-out infinite;
+      }
+      .loading-enter-hint {
+        margin-top: 0.85rem;
+        font-size: 0.7rem;
+        color: #555566;
+        letter-spacing: 0.08em;
+      }
+      @keyframes loading-pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.38; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="loading-overlay" aria-live="polite" aria-busy="true">
+      <div class="loading-panel">
+        <div id="loading-whats-new" class="loading-whats-new" hidden>
+          <p class="loading-whats-new-heading" id="loading-whats-new-heading"></p>
+          <div class="loading-whats-new-body-wrap">
+            <div class="loading-whats-new-body" id="loading-whats-new-body" tabindex="0"></div>
+          </div>
+        </div>
+        <h1>FLATLINED</h1>
+        <p class="tagline">TheBlueOne</p>
+        <div id="loading-epilepsy-warning" hidden>
+          <p class="epilepsy-warning-heading">PHOTOSENSITIVITY WARNING</p>
+          <p class="epilepsy-warning-body">
+            <strong>Flatlined</strong> contains flashing lights, strobing screen effects, rapid color changes,
+            and visual pulses.
+          </p>
+          <p class="epilepsy-warning-body">
+            A small percentage of people may experience epileptic seizures or blackouts when exposed to
+            certain light patterns or flashing lights, even if they have never had a seizure before.
+          </p>
+          <p class="epilepsy-warning-note">
+            If you or anyone in your family has a history of seizures or epilepsy, consult a doctor before playing.
+            Stop playing immediately if you feel dizzy, altered vision, eye or muscle twitching, loss of awareness,
+            disorientation, or convulsions.
+          </p>
+          <p class="epilepsy-warning-note">
+            You can reduce flashes in <strong>Settings → REDUCED EFFECTS</strong> or enable
+            <strong>POTATO MODE</strong> on the next screen.
+          </p>
+          <label class="epilepsy-warning-dismiss" for="epilepsy-warning-skip">
+            <input type="checkbox" id="epilepsy-warning-skip" />
+            <span>DO NOT SHOW AGAIN</span>
+          </label>
+          <p class="loading-enter epilepsy-warning-continue">CLICK TO CONTINUE</p>
+          <p class="loading-enter-hint">CLICK &nbsp;•&nbsp; ENTER &nbsp;•&nbsp; SPACE</p>
+        </div>
+        <div id="loading-boot-options">
+          <p class="boot-options-lead">STARTUP OPTIONS</p>
+          <button type="button" class="boot-toggle boot-toggle--focus" id="lazy-load-toggle" aria-pressed="false">
+            <span>LAZY AUDIO LOAD</span>
+            <span class="boot-toggle-state" id="lazy-load-state">OFF</span>
+          </button>
+          <p class="boot-toggle-hint">
+            OFF — load all audio now (longer wait, ready in menu).<br />
+            ON — essentials only; rest loads in the menu bar.
+          </p>
+          <button type="button" class="boot-toggle" id="potato-mode-toggle" aria-pressed="false">
+            <span>POTATO MODE</span>
+            <span class="boot-toggle-state" id="potato-mode-state">OFF</span>
+          </button>
+          <p class="boot-toggle-hint">
+            OFF — default visuals and performance.<br />
+            ON — low-spec preset: 30 FPS, lighter effects, CRT/spectrum/gore off, lazy audio.
+          </p>
+          <button type="button" class="boot-toggle" id="reduced-effects-toggle" aria-pressed="false">
+            <span>REDUCED EFFECTS</span>
+            <span class="boot-toggle-state" id="reduced-effects-state">OFF</span>
+          </button>
+          <p class="boot-toggle-hint">
+            OFF — full particles, flashes, and camera punch.<br />
+            ON — fewer VFX for smoother play on weaker hardware.
+          </p>
+          <button type="button" class="boot-toggle" id="gore-toggle" aria-pressed="true">
+            <span>GORE</span>
+            <span class="boot-toggle-state" id="gore-state">ON</span>
+          </button>
+          <p class="boot-toggle-hint">
+            OFF — no blood pools, trails, or hit gore.<br />
+            ON — blood and gore effects during combat (default).
+          </p>
+          <p class="loading-enter boot-start">CLICK TO START</p>
+          <p class="loading-enter-hint">↑ ↓ SELECT &nbsp;•&nbsp; ← → TOGGLE &nbsp;•&nbsp; CLICK / ENTER / SPACE TO START</p>
+        </div>
+        <div id="loading-progress" hidden>
+          <p id="loading-status">Starting engine…</p>
+          <div class="loading-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="loading-bar-fill"></div>
+          </div>
+          <p id="loading-percent">0%</p>
+        </div>
+        <div id="loading-prompt" hidden>
+          <p class="loading-enter">CLICK TO ENTER</p>
+          <p class="loading-enter-hint">CLICK • ENTER • SPACE</p>
+        </div>
+      </div>
+    </div>
+    <div id="game-container"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

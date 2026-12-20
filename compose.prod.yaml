@@ -1,0 +1,52 @@
+# Environnement prod
+# Avant le 1er build du front : npm run build:prod-dist
+# L'API n'a pas de port sur le PC, on passe par nginx
+
+name: flatlined-prod
+
+services:
+  front:
+    image: ${DOCKERHUB_USER:-theblueonedc}/flatlined-front:prod
+    build:
+      context: .
+      dockerfile: docker/front/Dockerfile.prod
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  api:
+    image: ${DOCKERHUB_USER:-theblueonedc}/flatlined-api:prod
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile.prod
+      args:
+        APP_ENV: prod
+        LEADERBOARD_ENABLED: "true"
+        ADMIN_API_ENABLED: "false"
+    environment:
+      APP_ENV: prod
+      LEADERBOARD_ENABLED: "true"
+      ADMIN_API_ENABLED: "false"
+      FLATLINED_DATA_DIR: /data
+      PORT: "4173"
+    volumes:
+      - api_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4173/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+      
+volumes:
+  api_data:

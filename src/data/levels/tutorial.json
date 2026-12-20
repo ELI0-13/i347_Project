@@ -1,0 +1,11 @@
+{
+  "id": "tutorial",
+  "name": "Training Floor",
+  "songId": "samurai",
+  "tileSize": 32,
+  "width": 0,
+  "height": 0,
+  "generate": { "cols": 28, "rows": 18, "seed": 4242 },
+  "playerSpawn": { "col": 5, "row": 9 },
+  "enemies": []
+}

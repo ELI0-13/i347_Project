@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-prod
+/assets
+data/leaderboard.json
+data/duel-stats.json
+data/accounts.json
+
+.env
+.vite
+.vite-cache

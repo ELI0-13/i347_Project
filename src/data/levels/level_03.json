@@ -1,0 +1,29 @@
+{
+  "id": "level_03",
+  "name": "Warehouse Rush",
+  "songId": "cyberpsychosis",
+  "tileSize": 32,
+  "width": 0,
+  "height": 0,
+  "generate": { "cols": 56, "rows": 36, "seed": 103 },
+  "playerSpawn": { "col": 3, "row": 18 },
+  "enemies": [
+    { "col": 8, "row": 18, "type": "runner" },
+    { "col": 11, "row": 17, "type": "shooter" },
+    { "col": 14, "row": 19, "type": "guard" },
+    { "col": 17, "row": 18, "type": "chase" },
+    { "col": 20, "row": 18, "type": "patrol", "patrolPath": [
+      { "col": 20, "row": 18 }, { "col": 24, "row": 18 }, { "col": 24, "row": 16 }
+    ]},
+    { "col": 24, "row": 18, "type": "shooter" },
+    { "col": 27, "row": 17, "type": "tank" },
+    { "col": 30, "row": 19, "type": "runner" },
+    { "col": 33, "row": 18, "type": "shooter" },
+    { "col": 36, "row": 18, "type": "chase" },
+    { "col": 39, "row": 17, "type": "guard" },
+    { "col": 42, "row": 19, "type": "shooter" },
+    { "col": 45, "row": 18, "type": "runner" },
+    { "col": 48, "row": 18, "type": "tank" },
+    { "col": 51, "row": 17, "type": "shooter" }
+  ]
+}

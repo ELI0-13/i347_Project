@@ -1,0 +1,32 @@
+{
+  "id": "level_05",
+  "name": "Cyberpsychosis",
+  "songId": "cyberpsychosis",
+  "tileSize": 32,
+  "width": 0,
+  "height": 0,
+  "generate": { "cols": 64, "rows": 40, "seed": 104 },
+  "playerSpawn": { "col": 3, "row": 20 },
+  "enemies": [
+    { "col": 8, "row": 20, "type": "guard" },
+    { "col": 11, "row": 19, "type": "shooter" },
+    { "col": 14, "row": 21, "type": "runner" },
+    { "col": 17, "row": 20, "type": "guard" },
+    { "col": 20, "row": 20, "type": "patrol", "patrolPath": [
+      { "col": 20, "row": 20 }, { "col": 23, "row": 20 }, { "col": 23, "row": 18 }
+    ]},
+    { "col": 23, "row": 20, "type": "shooter" },
+    { "col": 26, "row": 19, "type": "chase" },
+    { "col": 29, "row": 21, "type": "tank" },
+    { "col": 32, "row": 20, "type": "shooter" },
+    { "col": 35, "row": 20, "type": "runner" },
+    { "col": 38, "row": 19, "type": "shooter" },
+    { "col": 41, "row": 21, "type": "guard" },
+    { "col": 44, "row": 20, "type": "chase" },
+    { "col": 47, "row": 20, "type": "shooter" },
+    { "col": 50, "row": 19, "type": "tank" },
+    { "col": 53, "row": 21, "type": "runner" },
+    { "col": 56, "row": 20, "type": "shooter" },
+    { "col": 59, "row": 20, "type": "chase" }
+  ]
+}

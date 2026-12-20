@@ -1,0 +1,13 @@
+Place `.wav`, `.mp3`, `.flac`, or `.ogg` tracks here.
+
+Built-in tracks (see `src/data/songs/`):
+- Samurai - TBO.wav (90 BPM)
+- The Dead Dont Dice Ost - TBO.wav (130 BPM)
+- Corgi - TBO.wav (130 BPM)
+- Cyberpsychosis - TBO.mp3 (100 BPM)
+
+Example imports (seeded as ★ on first launch — see `src/data/example-imports/`):
+- 踊-ado.flac — 踊 — Ado (128 BPM)
+- Life Will Change - Persona 5.flac (132 BPM)
+
+If files are missing, the game uses a procedural metronome at the configured BPM.

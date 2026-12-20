@@ -1,0 +1,16 @@
+.git
+.github
+**/.vscode
+
+# npm ci les réinstalle dans l'image
+**/node_modules
+
+# mots de passe, on ne les met pas dans l'image
+.env
+.env.*
+
+# ancien dossier à la racine, Vite sert public/assets
+/assets
+
+# la prod utilise dist-prod/, pas ce dist/
+/dist

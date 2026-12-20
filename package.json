@@ -1,0 +1,29 @@
+{
+  "name": "Flatlined",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build && node scripts/setup-dist-assets.mjs",
+    "export-level": "node scripts/export-phaser-editor-level.mjs",
+    "deploy": "npm run build",
+    "preview": "vite preview",
+    "prestart": "node scripts/setup-dist-assets.mjs",
+    "start": "node scripts/serve.mjs",
+    "api": "node scripts/api-server.mjs",
+    "build:prod-dist": "node scripts/build-prod-dist.mjs",
+    "test": "node --test scripts/account-store.test.mjs scripts/account-api.test.mjs scripts/survivor-skill-rules.test.mjs scripts/leaderboard-store.test.mjs scripts/audio-assets.test.mjs scripts/resolve-data-path.test.mjs scripts/admin-moderation.test.mjs scripts/env-flags-api.test.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "^9.0.5",
+    "phaser": "^3.87.0",
+    "serve": "^14.2.4",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  }
+}

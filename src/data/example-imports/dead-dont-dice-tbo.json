@@ -1,0 +1,9 @@
+{
+  "id": "custom-dead-dont-dice-tbo",
+  "name": "The Dead Don't Dice (TBO)",
+  "bpm": 130,
+  "audioFile": "assets/audio/The Dead Dont Dice Ost - TBO.wav",
+  "beatWindowMs": 75,
+  "offsetMs": 0,
+  "subdivisions": 1
+}

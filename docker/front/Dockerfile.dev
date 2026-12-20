@@ -1,0 +1,43 @@
+# Front dev : Vite + musiques de test
+FROM node:22-alpine
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+# public/ contient aussi les 2 musiques de test
+COPY index.html vite.config.ts tsconfig.json ./
+COPY src ./src
+COPY public ./public
+COPY scripts ./scripts
+COPY data ./data
+COPY docker/test-music.txt /tmp/test-music.txt
+
+# flags dev (compose les remet au démarrage)
+ARG VITE_APP_ENV=dev
+ARG VITE_ADMIN_CONSOLE=true
+ARG VITE_INCLUDE_TEST_MUSIC=true
+ENV VITE_APP_ENV=$VITE_APP_ENV \
+    VITE_ADMIN_CONSOLE=$VITE_ADMIN_CONSOLE \
+    VITE_INCLUDE_TEST_MUSIC=$VITE_INCLUDE_TEST_MUSIC \
+    INCLUDE_TEST_MUSIC=true
+
+# le build plante si une musique manque
+# tr -d '\r' : le fichier peut être en CRLF sous Windows
+RUN while IFS= read -r name || [ -n "$name" ]; do \
+      name=$(printf '%s' "$name" | tr -d '\r'); \
+      case "$name" in ''|\#*) continue ;; esac; \
+      if [ ! -f "/app/public/assets/audio/$name" ]; then \
+        echo "musique de test absente de l'image dev: $name"; \
+        exit 1; \
+      fi; \
+    done < /tmp/test-music.txt \
+ && test -f "/app/public/assets/audio/Cyberpsychosis - TBO.mp3" \
+ && test -f "/app/public/assets/audio/Samurai - TBO.wav" \
+ && test -f "/app/public/assets/audio/Gun/good_gun.mp3"
+
+EXPOSE 5173
+
+# --host pour que le PC puisse ouvrir le port 5173
+CMD ["npx", "vite", "--host", "0.0.0.0", "--port", "5173"]

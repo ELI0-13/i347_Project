@@ -1,0 +1,26 @@
+# Front prod : nginx + dist-prod
+# Avant : npm run build:prod-dist
+FROM nginx:1.27-alpine
+
+COPY docker/front/nginx.conf /etc/nginx/conf.d/default.conf
+COPY dist-prod/ /usr/share/nginx/html/
+COPY docker/test-music.txt /tmp/test-music.txt
+
+# on refuse le build si ce n'est pas le bundle prod
+RUN test -f /usr/share/nginx/html/env-flags.json \
+ && grep -q '"adminConsole": false' /usr/share/nginx/html/env-flags.json \
+ && grep -q '"testMusic": false' /usr/share/nginx/html/env-flags.json \
+ && while IFS= read -r name || [ -n "$name" ]; do \
+      name=$(printf '%s' "$name" | tr -d '\r'); \
+      case "$name" in ''|\#*) continue ;; esac; \
+      if [ -e "/usr/share/nginx/html/assets/audio/$name" ]; then \
+        echo "musique de test présente dans l'image prod: $name"; \
+        exit 1; \
+      fi; \
+    done < /tmp/test-music.txt \
+ && test -f "/usr/share/nginx/html/assets/audio/Cyberpsychosis - TBO.mp3" \
+ && test -f "/usr/share/nginx/html/assets/audio/Samurai - TBO.wav" \
+ && test -f "/usr/share/nginx/html/assets/audio/Gun/good_gun.mp3" \
+ && rm -f /tmp/test-music.txt
+
+EXPOSE 80

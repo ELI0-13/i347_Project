@@ -1,0 +1,9 @@
+{
+  "id": "custom-corgi-tbo",
+  "name": "Corgi (TBO)",
+  "bpm": 130,
+  "audioFile": "assets/audio/Corgi - TBO.wav",
+  "beatWindowMs": 75,
+  "offsetMs": 0,
+  "subdivisions": 1
+}

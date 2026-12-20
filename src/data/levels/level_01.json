@@ -1,0 +1,22 @@
+{
+  "id": "level_01",
+  "name": "Neon Alley",
+  "songId": "samurai",
+  "tileSize": 32,
+  "width": 0,
+  "height": 0,
+  "generate": { "cols": 44, "rows": 28, "seed": 101 },
+  "playerSpawn": { "col": 3, "row": 14 },
+  "enemies": [
+    { "col": 10, "row": 14, "type": "guard" },
+    { "col": 14, "row": 13, "type": "guard" },
+    { "col": 18, "row": 15, "type": "patrol", "patrolPath": [
+      { "col": 18, "row": 15 }, { "col": 22, "row": 15 }, { "col": 22, "row": 13 }
+    ]},
+    { "col": 24, "row": 14, "type": "runner" },
+    { "col": 28, "row": 14, "type": "guard" },
+    { "col": 32, "row": 13, "type": "shooter" },
+    { "col": 36, "row": 15, "type": "chase" },
+    { "col": 38, "row": 14, "type": "guard" }
+  ]
+}

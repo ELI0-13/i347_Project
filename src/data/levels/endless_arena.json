@@ -1,0 +1,11 @@
+{
+  "id": "endless_arena",
+  "name": "Endless Arena",
+  "songId": "cyberpsychosis",
+  "tileSize": 32,
+  "width": 0,
+  "height": 0,
+  "generate": { "cols": 48, "rows": 32, "seed": 999 },
+  "playerSpawn": { "col": 8, "row": 16 },
+  "enemies": []
+}
