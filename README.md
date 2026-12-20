@@ -105,7 +105,7 @@ Pas besoin de compte admin pour la démo : en dev, 8+9 ouvre la console. En prod
 
 Dans les deux images :
 
-- `Samurai - TBO.wav`
+- `Samurai - TBO.mp3`
 - `Cyberpsychosis - TBO.mp3`
 - effets `Gun/` et `Misc/`
 

@@ -1,7 +1,7 @@
 Place `.wav`, `.mp3`, `.flac`, or `.ogg` tracks here.
 
 Built-in tracks (see `src/data/songs/`):
-- Samurai - TBO.wav (90 BPM)
+- Samurai - TBO.mp3 (90 BPM)
 - The Dead Dont Dice Ost - TBO.wav (130 BPM)
 - Corgi - TBO.wav (130 BPM)
 - Cyberpsychosis - TBO.mp3 (100 BPM)

@@ -2,7 +2,7 @@
   "id": "samurai",
   "name": "Samurai",
   "bpm": 90,
-  "audioFile": "assets/audio/Samurai - TBO.wav",
+  "audioFile": "assets/audio/Samurai - TBO.mp3",
   "beatWindowMs": 105,
   "offsetMs": 0,
   "subdivisions": 1,

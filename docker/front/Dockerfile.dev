@@ -34,7 +34,7 @@ RUN while IFS= read -r name || [ -n "$name" ]; do \
       fi; \
     done < /tmp/test-music.txt \
  && test -f "/app/public/assets/audio/Cyberpsychosis - TBO.mp3" \
- && test -f "/app/public/assets/audio/Samurai - TBO.wav" \
+ && test -f "/app/public/assets/audio/Samurai - TBO.mp3" \
  && test -f "/app/public/assets/audio/Gun/good_gun.mp3"
 
 EXPOSE 5173
